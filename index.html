@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="shortcut icon" href="Images/favicon.png" type="">
+  <title>Auraas Academy – MS Excel & Interview Skills Programme</title>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <script type="text/javascript">
+    (function() {
+    emailjs.init("jz2-_FnShdRBrslsX");
+    })();
+  </script>
+
+  <script src="script.js"></script>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOIAAAA5CAYAAAAr6fc7AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAACwRSURBVHhe7Z13mFRFuv+/dULnnp6e6cmBKCACCoiLiIEgKCAYYBUXxoyr6HVFV9TrIquoKCruqisuuyqKAUVcEVbWBUyAIMIFlTQzwOTUM9NpOp1U94/T3dN9JjDJ37339/SHpx7gnKq33lNVb+WqBpIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZLkF4Le1M9AV5+bSl8fa9K+6w7h5UMWCstH3Kl9Hg/9cB5Ll4x1aJ8nSfJ/FaJ90BXoh/N0oYD/Io5lJxOCMWCY/gDNAIgBhApgmDoKeohS7DtZfvyts5ee8GlltIfw8oh7+ePlfxYz8u7RLT/+qva9d9Xg4UavcCtxh69qSUufmfrHo6VaP0nap7CwcGD//v3Pz8nJOS8rK2sgx3FZiqIYKKUyx3Eep9NZ5XQ6fywrK/vx2LFjuwEoWhn/LzGbzVnnnHPO+Pz8/Auys7MLjUZjnizLRgCU4zh3U1NTtdvtPnH8+PF9x44d2wdA0Mr4v0S3DPHYs0Otg3LOuo9hmMUsx2aDAGAAUAAcA9gtavYFQ4CkAJRCVmiTQukLurmbntHKiyf84bjbdT8eXwvJjBK/YBvycrM3+o6+NrS/5Bee4VrCN6C6CVLeoPX88qMLEyXESF+5cuVXZrPZHAgEaPRhdnY2s2PHjrfffvvtxxO9d4+bb775r5MmTbq8rq4uVlDNZjPx+XzNjzzyyGUAWhJDdJ2cnJxhI0eOvDgvL2+sw+EYyvN8ZkFBgcHpdDYsW7bsMgBhbZgzkHbFFVfcMGbMmGsHDRo0xWw2g1KKcDgMSmNJA0op9Ho9WI6DLEmorq6uOHHixCe7d+/+4Pjx43sTJP6ycJMmTZp/0UUX3ZSXlzcxNTVVzzAMQqEQFKW1XqCUQqfTQafTIRwOo6Ghoe706dP//vLLL18/cuTI7gSJfYN1xowZtwwZMuQSq9U6zGazGRVFITQ+EbsIz/NEr9fTZcuWzWhqajoRfd5lQxTXX7WGEDKXZdl0MACYSFCqAA4rwBD4DpQiVNUAEAqG58DqebAWIziTAcRkKFY4doF54bb9WtmhrROu0xcf3YgWFjJr+4p79NSk6Dv65lnL5UbPw2yQ6hEGZEVXzj5TPZB0UGPbbLaBTz755EmrxYJAMBh7npOdjU83b/5k3bp11yYE6CZ33XXXD1OnTh1bV1cXe2Y2m9Hc3IwlS5bkA6hOCHBmshcsWHBffn7+JWedddYEi8UCSZJihU/H82hwOvH73/8+E4BTG7g9BgwYMPKKadMeGD5ixLXZ2dlWn88Hj8cDWZZBSCdZTilACEwmE+x2OwRBwNGjR78+fPjwB59//vkarfe+wmg05t60cOFTg4cMuTw/Pz8vEAjA5/NBkiSt1wQopWAIgd5ggN1uhyRJOHXy5P6fjxzZvHHjxhVa/z3Acffddz8/bNiwq3JyctICgQCEcBhhQeg8HTuB53nwHIeHli6d6HQ6Y5UGk+itLc2vTOonrZ99gGO5O1mOTQdLAJYAhAI8AfLsCNY2oezVrah8fw+8P5dCaHJDDgYhh8NQQiHIwSCUFv8QRpZ2e9dNPVsbB+euWAcdB3AMKMftiT6X3h+0Gb6mx1mW1cNgBAQBisPxWkdGCAAej4f4/f5wMBhEKM4FgkGEw+Eet1ZRgsGgOxgIJMgOBgLw+/0eAKzWf2eMHz/+mjVr1py49pprHj5r8OAJXq8XFRUVqK2thcvlgtfjQSgUQiAQaOyq7BtuuGHFihUrfrx00qSbKKXWsrIyNDc3Q5FltdaltGMXee/3+1FZWQmn04mhQ4deesftt7+2YsWK741GY54mul4zc+bMe1avXl08acqUm01GY15lZSWam5shimJb/TSORIwxGAyiuroaTqcT+QUF4+bPn//k8uXL9+Tm5p6nja8bmFavXv3DtGnTbiKEpJWVlcHpdMLr9SIcCiXkf3ddIBgEISShDHdqiP6/XXl+SmrKTyzLjgEL1QCZSCiegWLg4Nlfgsp1O08KHvfX1rGZ+4xDcuu5VDNYiwGczZTgeKOeN1kte+iH8yzROHxfjRnJMrIZej3AEkisZTsAiDvHPc26nFdBbwIYFhAFQG+Az8C/l6CkBpvNRimloJEec9QplKInXYl2oFrZcUK7LP+WW27584MPPriJUppSUloKl9vdpsWKyVfVPqPs++677925c+f+Z2NjIyoqKiDE1dwJuhICjufB63TgdToQhlHTKC4SQggopWhsbETpyZMoLCwc99JLL/00atSo6fFx9ob77rvvw9tvv/1lSZLMZWVl0QIaex+vM8txMX0Zlm2T9lF9XS4XSktLMWDAgAtXrVr1X5MnT+504q8jnnrqqT2ZmZn9jp84gXA43G469tRFiPtnJ4boeW3qWXoDv5flGGuCEUb/beQguLyrPcXl44b+KzR46L/kywrXNIw/XFrTj83JuIbYjJsZAwfGqANj0oEx6sBa9GCNXKrMS59H47Gw4evAKABDIbNsyPjAwS9D3/3qSq6u7BEYraonQoBgCFJa+lPpi3+ojFOzXahqdAkuVuP3Eq3chDi6yMMPP7xtxowZ95aXl8Pn84FhmHZl8TwPg8EAnU5n72wY4XA4Rj/zzDM/Tpgw4cZTp07FCk5UlqIoIITAZrMhOzsbaWlpIIRAkiRIkgSz2YysrCxkZmRAp9NBUZQEPQghqKmpAQD7ww8/vG3atGlLtTp0k6ylS5d+fuGFF84rLS1FIBBISINo/FarFdnZ2XA4HOA4Lqav0WhU9c3MhF6vhyzLCfoyDIO6ujq43W7cfvvta6666qo/aBXojDvuuOPjQYMGnVtVVQVWoxcA6PV6GAyGXjlKKRcfZ7uZS18fa5IteRWx8WB8S8gQyJAbw6I403zt1u+1YeNxrxn/uMFqWs4a9WCNehCOBxQFUICgN3yZ6fotX0t7Bmxla4Mz4AWksPUd7v2SW/Fwtgg3A4Q5IKwAXgGQOQ95uCZVG4cWm8028KGHHjpqs9n0wbgxYlZWFrZu3fr2hg0bbkoI0E2Kior+PWXKlKkNDQ2xZyaTCU1NTZ5ly5aNBNBpRbF48eJPJk2adPXJkydBCGmtaSOZzbJszFBcLhdYlg04nc66FStWXAigNdJWTK+88kpTamqqobKyEizLtpHpcKgrPcXFxScOHTq0q7Ky8lBDQ4MzHA4HKKVcenq6rV+/fsMHDx48bvjw4ROzs7O5xsZGhEIhMAwTkyfLMkwmEwoKCrBq1apFe/bsWZugSddIX7Vq1X8VFBQUlJWVJciP11en0+HYsWMVhw8f/ndFRcWJ+vr6Kp/P18JxHElNTU3Lz88/a+DAgSNHjRp1RUFBAd/U1AS/358gT1EU6HQ6DBw4EO+9996fN2zYcJ9GlzYMHTp0+hNPPLGtoqIClNJYhSbLMlJSUmA0GlFXVxeklIpdHS7Ew/M84ThOeeqppyY3NTXF5kvaNURp/ewdLMtOBhuZlIm2hJF/N3sbCtPnf9tpgYsS3Hj5tzqjYSJj1AOUAAoFFAo5yJdwV38wRNqV8RnbbJgFZxiiIeMx9GMo31j3FAQTEFDUSWmnD2J64V263/54xgkDm8028Pe//327hvjPf/6zTwxx0qRJU53O1nmTqCE+/vjjnRritGnTli66c9HKk6UngUhLg2gBBEV2VjYA4Pvvv9+/Z8+eD0+ePHlCFEVvKBRqAnAagD9BIIBHH31097BhwyZUV1eDZdVyES04tlQbHOkOHDhwoHTTpk1Pl5aW/htAlVZGHCaj0Thq5syZ/3HllVfO1+l0qKmpAaUUDKN2nhRFibVIy5Ytm1JcXLxTK6Qz7r333u0XX3zxlNLS0oRKQ5ZlmM1mOBwOHD58+NT27dtfPXDgwGYAnS1RsXa7/cKJEycWXX755Xekpqaitq4WoIlpyzAMBg0ahBdeeOG3u3fvfl0rJJ4rrrjipYULF95XVVWVoFuqPRWhYIi+//77yw8ePPiviO3w2vBnglLKEkL8kiSdABBbGWhjiMLbM+/hed3LIAC4uJaQJQALhIXQtYart36iDdcRtW9fmOnIzz7KcXw6ZEXtGSsARA4h6p7K2o5O4D3iE6gnkFJT3iVpwYtZj1yIEAMEKOALQSYpP3P3nBypld0eNptt4IMPPtiuIW7duvXtjz76qHeGuKDo35OmTGq3RVy+fHmHhpiVlXXBypUr97nd7sQxR6TWzczMxL59+/bv3Lnzz8XFxZ+0Y3REO6646aab1k2bNq2ooqICDGFiuSlLMjIyM9DY2BjcunXrs7t27forgNr4sB0QiyM3N/eqmTNnPjRx4sSJ9fX1se4tACiyAluqDYQQ4dFHHx3jcrmOaAW1x5QpU5YUFRW9UFdXp8YSp2+6Ix2UUmzatGn1F1988TSARm34dojpazQaf7VgwYLnLrvsskvqausgiEKs8qAKhcViAWEIfeyxx/q7XK4KraAoRUVFn0yaNOnq+PzV6XSQZTn4/PPPL6yrq/s4IUAf0WaMyDOsOu3LRD4z1iUFJFl6tTtGCAA5Rd81yIpyCxiqmeyRwNP05YCdQi9A1vFNMBMPS5VCkEiLTwggSZDN5pe0cs9EtJsT7/oCBa3jJ63rjMsvn77UaDAiEFArh2gYRVFQUFCAPXv27F2zZs3E4uLi9e0YIbRGOGbMmF/Pnj27qKpSbeAoVHmSJCEjIwNer1d+7rnnpu3ateuPXTRCxMdRU1Pz2dq1ay/duXPntwUFBaq+ihoHYQhczS6kpNh0RUVFbyaKaB+73X7Orbfe+oI6g6vE9I223MFgUFqxYsWNX3zxxZIuGiHi9Q0Gg/vWrl076f333383MysTHMfFxpoggMfrgcViIbfffvs/EkUkkpaWlhldZ406qzUFR44c2ftLGSG0hhhaN+NasKwtOhZsNUYCGYqPv+rTe+L9dxXD1E8/k6lcFpPLAmApWJadSCRHrgxFgpEvh5FtgSy3pq8oQNYZlHJv4COtzM6In2zoqqF0B63cLsjnBw7sf0mDswEM0zqJIkkS8vLy8MMPP5SsXbt2Znd2h4wfP/5Bj8cDWZGB+O6ozQaO5/D8888vdLlcu7Thuomybt26K7/66quD/Qr7QVZaJ0UYlkF1dRWGDx8+zmq1nqUNqOXGG298XQgLCAQCAFH1VRQFRoMRFosVK1euvLWqqup9bbhuomzZsmXBhg0bPszJzknIG4ZhUF1djTGjR48eNWpUh2vJ7ZUdUAoKBLR++5IEQ+RYbgVIxPiiLmKQsiTdH++3uyhUeVk1wIhMQgBOAJGtZ0HmJZhRBZ1igRRXoCURij3jd0PuK431pbuM1lAUJWF3Rm/QZlQswzpg6NChc/r37+9oaWlJ0Mdms6GysrLpxRdfnAOgWRuuIwYVFo4999xzxzkj3aeoTJ1OB4PBgFWrVj1QW1vb20Idxf/666/POnT4UIkjPR1K3AylKAjQ63SYN3fuC9pA8QwcOHDK2LFjL6qrr4tNftDIOqA9zY633173t7q6une04XrKli1bbjt0+FB5ZmZG4owqpXB7PJg1c+bz2rIfxdXc7OI5LiFf/f4WDOjXb6zWb18SUybw9ysuZVn27Hjji7aIsiKL+jmf/T0xaPfgm06/IYOGVUOMtowSAEsajFnfUL18FDRsAomoJIQgG1NKdTf++LJW1pmgcVPgURdZR9R67TbxMuNdZ5xzzjkz4gsgpeoOFqPRiHfeeecJAMe0YTrj4smTl+n1eoiimCAzPT0dGzdufOvo0aMvasP0ktrnnnuuKCwI0On1Cd9QV1+P88eNu8pisQzTBopy4YUX3sOybIJRKIqCzKws7N69+8COHTvu0IbpJS2vvPLKjcFgKLpUoDoATU1NGDJ06IBRo0bN0wYCAGdjYwOrMURfSwvy8vOzFyxY8JbWf18RM0Rex88B4lpCRMZoBAChP0T99RRyzWE3CIpBNBNAojRCpvkfuMy+PxMhMDA2PlQUSJbs30XD1348MDO8deiN4ob+L0tv9t8srRm0UVjVf1noj/3n0A+HZ8dprWZ0N42lq2gNvCvy7Xb74FAolOCX53k4nU6cOnWqu93HlMGDB09ramoC4oyb4zh4vV5s27atzWb5PmLvjz/+eMButyekgSiKMJlMGDduXLsFG5Hv9/nUff/RcCzLQhAEbNiw4VGt/74gFArt2bZt24cOh6PNuqiiKDj77LOv1oYBALfbXc4wTEI3HADq6+tx2WWX3fTb3/72IwBp2nC9JWaIhJDLI//QdE0BhdJ/xgfqKZTgqNrKto4/WV7SkWBKfua4xlrwJB1UUltDg73McN13Ww+9nWUWdw19IoMLlel83nc5X+ge1he6im3yXMc3e/+o9wb+IXkMiz+cF9fViHRD2rg+QlHUDe1tXPuw6enpmeFQKMEvx7JwuVz1oih2Nj3fhkGDBk1yOByGYDAYk0UpRYrViiNHjvwE4IA2TF/xzTffrKHR2dO4bw4Fgxg0aNAUrX9EZrFzc3PP9vv9CfqmpaVh73fffef1er/Qhukrdu7cubq5uRk8zyfEHQqFYLFYBmn9A8CBAwc2NjY2wmqxJuSzIsuora3FmNGj565cufLkDTfc8MKAAQPGacP3FAYAnC9PyGVZdkRrm5I4ThQkYWvcmx4jQ9gQ3+UFUZdIeEl5AACozvo1qAIIIoS0jCLngdG5Iwrk01yT5w9skBgR5oEQAXwyZJF3ieaMhxoZfR6nkCd+/RHUWYvIdrZ2XR+OEdvI7tgQTYQQs6woCX5ZjkMgEKiMX0vqCoMHD76YY1kocfIQkbdv37634mcS+5ri4uIPiktKGkwmUyxuSim8Ph/y8/PHAWiz4aKwsPBiu93OCoKQkE6UUny3d+8bWv99STAY3Hvw4MFdNpstQd9gMIiMjIw8AG3OzoqieOS99957wuFwgGGY1nARnWtqa0EISZ0yZcqSBx988PtHH330yIwZM+632+02razuwACAI80+PPYkvjVUFzP93+zYdjT2vhfoH9r8mawogjYO6ImtZsPEDElkP4YUhGzK+NY0dc+39lDdcTbIZUDSqYv7ngDkINMoGu1L2ZxzBugeO7EqY1VlDbnzgKiJqrXGjjmth17QRnZr69AOrCJHptE1fkWxrdpnwuFwDBIiY8OoLIZlEdkw3uZkSx/TUl5evt9oNCZ8iyiKMJvNppycnDatTFZW1mA2UnFE/bMsC7fbjdra2j4pV51RXl6+m2XZBH2FsACz2Zyj0+n6af1DbRUf37Jly86CggIwhCTozhCCcCiEmupqNDc1weFwDJ83d+6LD/3+oVOzZ89+3GAwFGjldQUGAESJDNG+iKNmxsvdPgfXLuRrSAC2qgYYsUICgKFwpObMl7yyExQI2tIWi4fGPMt6BCsCDOCXIEvcccmQ/mRJQ2igbknxc+TO7R6N+FY0Yze1BYtsJuglrXkSL1/9fweoPrT6KAoYJnqWrOswYDKjBSMqKzLebHG73ae1/vuahoaGYu3eWEVRwDIsGIbJ1PqnlGZp84JlWLS0tMg+n8+l9d/XOJ3O0nA4HGvRKKWQFRl6nZ5YrdYsrf8oGzZsuG7nzp17cnJzYbPZEO3RRGUgMkTxer04XVYGQkjarFmzlj/99NPlRUVFf+/fv/+vurMFjgEAnkOh9gUQGSt2/3xdp0iytK5Ni8hQMFR3m0U2XSelZrzO2FkzV1vyEAJ6yLJ+Z4hYpnKLKs/mF51YdvaqpjOe9tdmfLSwqB2M3qKAUu2MrDqw75AO9OkJJovJIopCgqzI4VknALfWf18jSVKjdsJKlmXo9Do4HI7ILv1WrFarVZKkhDQAASRJCvXmEHVXEUXRKcuta62UUsiSBINBD4fDkaL1H4d73bp1U1999dVHmxobG/Py8mA2m2NDgti3RFrJYCiIqqoq+FtayAUXXHDr/fffv3f544+Xz5o167H2uuxaGACQKGmTgHHNR3u7PHqMvoLfIVOlde8Z1KhYKKNENkPkcvo/rXdXb0fYciAI26Xc9aenGBcW70jwfwa0hT6aYH2BNiMopVCUzk2ctjPT2lN91PCab2w16p5ZdzeglMrRrrbWiaLYpgXQ+klIgz7po3SOopJQESjRPKO0dYKvfYIHDx58ZsVTT126cePG191ud3NWdjZsKSkg8ePHSH4SAKIkoaG+AS6XCwajMW/WrFlPPvP006fnzp37R63weFRFaAebV6PteR9Cfv1RC2VZdacMjc8KEeAd4aZ6p6xI0nJyde35prnHvokP21WiCaR1fVVM4ydKYhnRCXI7uiiRnTXdxd/iD7EMmyBHlhWwLJsKwKD1/wtAFNr2+xV1NrVNQrS0tIQY0lpoFUqhyAoA6AHotP77GoZhSIIBxgxSQbSlPAMEwNEvvvjit0899dSlb7755h8rKisrTEYTMjMzYTQaY93WmGyovQS/34+qqirIipI648oZyx544IF9er2+vzYCxAyRtFNEI0nKEqad1rJ3BH6qMICqC8JAJC4WYIKhIseEw9W6KVXPa8N0B23NG8uIdj6zu2hlRh06MSqt34Rw3USUxLroPs2oC4WCyMjIsKekpAzU+v8l0H4DpQmtcgKiKNbGr8lRSiGKAiwWC2cymTrrGvYZNMEAVad0Pe3jPf68f//+5S+99NLElc+uvHrjhx++FvD7/bm5uUixqssd2t4P1DVNlJaWID8//4JnnnnmxMiRI+fHyQRaW0Qa11ePDN4IASggUyW39V3vaVozZmSopPbXVFIAhkn4TJZgZMOai3Pi/feENoUkkiB9dUK/vTFfx2bYvj49VcXpdJ7mNDs/REmC1WLB4MGD+2xdqzO030E7KdgNDQ2nZFlO6BqKkoSUlBQUFha2uTbll0CrK410JXtBZVNT06dfffPN3U+uWDFl/fr1K6uqqytyc3JgT0sDx7Jt4iMMg4aGBoiiqFu0aNF7APLjBTIAQCnqooYHRQGVFVBRBhUkKIKU8897oY8P1BtYHftXwjCQ/QLAcWqC0Gi9Q5CalXaLNkx38Hg8hFJKIgOpmIssRLdfbXcDWZajVp3oEqefEtH67UVBqKys/El7nwulFGFBwPDhwzvc3dJXxE/lt3HtUF5e/qPX6wUby2u1G6soCkaMGHGD1n9fE60EtE5R2te3B+zbs2fPI3/6058m/f2NNx4/fvz4YY7jkJWZCYPBkBA/QwjcbjdAKeZq9ueqs6YsPUQlCYooQQmLUEIilJAAOSSACIrl4gumXBgfqKcI/5q5iNfpxnNmA8I1zWqrK0fGbpQCFGDA/Ic2XDeRKKVKwpiEUsiKAr1e3+tuts1ms4bD4cQxj5rQYkenJ6Ldonj/tIOCeyZKS0v/VV1dHTIYDAmyPG43hg8fPglAn/Zg2kP7LbE0bmfMFQwGD5w+fbpEuwmgqakJ48ePn52amjpKG6avaS/9FdrrOlnLqYMHDz6xdu3aS55btWrax5s2/SUcDtM0ux2iJMXiRWS73EUTJvw6IyNjQjQwAwCVdU0HFUGEIoiqIYYFKGFJ/X9QACPTGXER9hhK6JOs0QDeboXkCYB6AwDLtraIFGAZkhXccKW63a5n+CVJEhK2YUXu8rTZbK0bF3qGwWaznRUWhATZLMMgEAy6AXS4LqZoa+QeGiKAqpKSku0pNltC6ySIIoxGI6ZPn/6f2gB9jfZb0Pm3yI2Njcejm6+j/kVRBAFw3XXXdXpivq9Q0C2de4PX6/X+++uvv178/PPPT6ypra2P7s+NfbskgeU4jBs3LnZInQGAwgf2NkuC+KNqjFK0SwoaMUYqiLMSouoBwq5rH+JNxkzWaACfYgZkBVKzH+D5yPUZrcbIE/5ubfhu0OT3++s5lktIc3+LH4MGDRqu1+vb7P7oBln21FSHIAhxsin0egOam5urO7sAWB3Ex5WBXhSEffv2vSUK6gn0eHmNjY24Yvr0u3MKci7Whukl7KWXXjoPAKgsK9pvoVQ9Bd8Rx44c+yTaA4j6JyBoaHDi3HPPHX/BBRf06JxrZ4wZM2YmABBCFBopX1qdf2FIKBTas2nTpmU8xyXkFQFBIBBAhsMxJuo5to4ii+Lf5KAAKrR2TdW/JSAgnu3+y8Qez8jRL+dczRP2WUJYcEYDWKMBnMUI0eUHwlJkbArVICnAMtzV7jWTemowtKysbLfRaFBnsaITBKIInuMwZ86cbp/2jzJlypT7TWYzRKF1QV1RKFiWQXl5+bda/1FUv9G/W8NJYmdTPB1TV1f38Y+HfzqWnp4OJTYjCQiCAF9LCxbfuXh7Xl5e7JLm3rJkyZLvBg8evBwAKCGy9lvU7+m4q1d6qnTd/u/3H87ISDwfSEHR6HRi7ty5L+fn51+iDddTbr755k+HDRv2WOS/VC0Hbdc+f2EoAFRUVLxx7NixErNJvWU96kKhEFJstnwAFsQboumHr9dKoZAs+gJQBHWsKIciXdVAGNQf6FEXgm6bNgyc7hPIACQKsCxYgx6c2QzKsn+FKByAErkyOOooYDab79LK6iqHDh36RBBE9RBq5A/Us2a46KKLZg0dOnSuNsyZyMnJuXjmjJn3uV3uWCGioOB5Di6XCwcOHNikDRNPa4jEPz3l62+/fp6L1bTqriFCCDxuDxiG0d11113bU/T6wdpw3aWoqOiT888/f1x9ff1pqJM1cV8f96fzgq18vOnjxYIgwGg0QInoCwCBQADBQBCL7777q8EDBvRmSAIAmDNnzgvTpk2b3dzcXI/Igr5aUbTRWBv0l0Jq8fmqWJZNiFsSJZgMBn0bQyTrENLnZbwAloHQ5IHo8UfGixIUSQF84amNL4wtSoiiC8h68zbIVJ2UkSkgURCGAzHo3JZbvrpTkrBTbQnjuqcKBSFMjzOloaFhW2lJaVV6enprDQy11na5XJg7d+6b3ZnUsFgsw+68484vfC0+hIXWfYuKoiDVbsfJU6eOiaJ4UBsuirYm7osauby8/I2vdu78Nr+gIKHlZ1gGTY2NUBSFWbJ06eHRo0dfpw3bRRxFRUUfjxw58urKykrET0RpvyOavp0RCoV2b9q06ZXo1Y7RcIRh4PV5EQ6HyZ133fXFRRddtFgbtqss+M1vPpg8afKS6upqSJIU24scK/59mP7dIHXAoIFjW/xxtzNQCo7n4GtpCUVP3yRs8dGZzH8w9sv1GfrlgLOaIbp8CDe4IHmDUEQZaPCta1rWtSly/2czL5C2X7ObpWw/yEDMSQogU0gMMx0AxIDwWWyMGO2eKgDLsqMCf5ve09laYfOWzQ9QqNdHxCe81+OBQa+3LF269PD4C8af8RbokSNHzr/nnnu+53Wcwe12J1z1wDAMWJbF999//5o2XDzxhtKXBeEfmzf/ev/+/UccGRkJV1gQhoHb7YYCmG6cP3/j/PnzPxoyZMiV2vDtkZ6ePuzyyy//4yOPPFJ8zjnnXFtXVxfVP7Y0o/2Orn7P/v3779/z3XeHc3NzE7qohBB4fT64PR7Mnj37leuvv/79UaNGXQ8g4RLe9khPTx82derUh++9997jI0aOvL6yqhKRXT6x7XZaPWlksNaTnU3doTCn8KLbbrvtnxazNSXhYLiiwGQyoaa29mdE7sJps+4Vfueq+boUy3uQFQhNboSdzRBcXojeFiihEACAmvUP5v+lpsN7SoTPZ/8Hz+v+FJ18ARAZIavGJonSCn7Op7Hbl6WP5rSwhDVDoaqxRpBl+TC3YHOPf7/gkksuWT9n9uzfVNfUxK4CRMQwzCYz7HY7SkpLDh0+fPithoaGXSdPnqwCoKSmpmaPGDHi8hEjRvxm0KBBYzweD1paWmL3hkZlFBYU4suvvvx68+bNl8VetMV25513/pSZmVkQCLTeP5SSkoJTp04dWLdu3fkJvrtP/pIlS0qysrIMdXV1sSsEESmAhBDY7XZwLIeamprS02WnPystLd0bCAQqwuGwl2EYncFgyM3NzR09dOjQyYWFhZONRiPcbjeCwSAYhkF6ejp27979j61bt14zbuzYJdfNm/dC/L2u0Tjeeeed+cePH/8g9qJ98u++6+69AwYOyKtVz/bFXkT1TbOngdfxqK2trSopKfmkoqLiB7fbfVIQhGaj0cgRQvJzcnLO6d+//yVDzhpyldlshser5hHDMMjIyMD27dvf3b59+4J+/fpdedttt/3T6/XGKgtCCGwpNvzt73+7pry8POFWt+nTpz/Wr1+/KX6/v/tn1FSDUkApMVksBQX5BWdTULiam8HElR2AIDsrC6+8+sqt5eXlb0bCtUV8Z9bLHMffA6MeYBnQUEg1Rp8fks8P0dMCSRFLFErfDfsDe4z9cqpyxg3LEiXhQl7HXgew6kU78ZVkqxGu56/+NOEn1YT3Zt3Pc/yL8UYYIxC8mNy2rbvXSUTJ+d3vfleen5fHV1dXq4U0tq1OXUKwWq0wm0wIhULwer0hQgg1m81Gk8mMQMAPn68lstGodTueosjIycnF6bLTztdee+08ADUJsSbySxsibDbb1EWLFn2Wk51tqKmpUVuEOIOMThEajEaYTepZWHVRXS34DEPAsCzC4TD8fj9kWQZB7PRNgiGOHTt2yby5815wNvbYEAFg6KJFiz4fNmzYgNqaGjU+jb4UgEGvh8WqLv0qshxt6UAYBhzLQhRFeH0+yJIEEneva4YjA9t3dG6IKVYr/v7GG20M8ZZbbtk/ZvTo85tdHa5EdQlJkhAMBlWd49JSkWVkZ2fj6NGjp9e9/fZwACFou6ZR+IVb7pUkaQWCYcAXAFEI9DkZsIwYjNQLRyFj6jhkX3b+WTmXjF0+YM5lX+Scf/ZRKPiSZ3RPQ2LHQgIgxXdHIy4sPqs1QgDQ3bhltSRI7d6PKet16+jri9rflH5matesWTOp9OTJiuycyPV6kbs5aSRDWlpaUF/fAF9LC3ieN3AcZwwEgqivr4evRTVCRLs3iroQnJubh4rKisbXXnttyhmMEOiga0Rp5/tTu4PH49n+6quvTty1e/cXjowMmMxmzeykWg8Gg0E0NjWhqakZLrcbXq8XHo8bzc0uNEZ+6Sh2ZCg6plIUMIRAx/OxE+jtzUDSLnRNIzAATvz1r3+99Ntvv93ucGTAarW20RcAQuEwGhsb0dTYGNFX/Xk5l8sFp9MZ++EeRCflIvoSAuh0utg+Vq2e8XFo8Xg8TrfbDY/H0yvn9/tjM8lR3WRJRmrk5+42fvzxrVEjREeGCAD8ws/+IEriAyBEPQ3bEgKafYDbD4QkEMKB0etBGE6dDZXiJmRiY0L1uSxIfiEk3Eyu3fywNp4o/ILPbpUk6c/a5yzLDhSN1bdrn3eVUCi0e82aNeMPHTq0v6CgEByvXjybuKCk3kkiCAIEQYAsS2rRjfOjyDJ4nkNeXh5+PvLzT6+88splAH7Sxtcu8XHFub4xQ5VAIHBg06ZN0/+xadOLDMMgOzsbDGHafiulqiEpChRFbWWihpXoR52MSklJgcVihdfnO4nIaYZ2F/QphXon7RmJrnNUfvLJJ9PfWf/Ow16fz5eTkwOObSdvooYTr29kzN2eH7PZDIvVCq/XWx6Jp812x5jrAK3s3rpoWmZmZkCSJLz6l78s9Pv9X8XH2aEhAoBu4ZYX/f7gGFmWI+cBI8sMogIIEhCS1HVAKd74IgYYMUgpLK13NTuH6Od9tk4rXwu/8LP7hLB4hyzLJQnPed1fWv4+7dz4Z92AAKh9//33Z27717YNZrMZ2dnZMJpMrbegRVqMNi7yzmgyISc3FxarFZs3f7p23bp1kwEc6ahrr4VhWQPLcWjjWLbP9vBG2fv99w/86U9/unzv3r3bbLYUZGdnI8VmA8fzbb+vHUcYBiaTCY70dORk56C2trbqtTWv/WHHjh0PAQDHMCa9Xh/7ibSo0+n1IBzX3Z6L8vPPPz+7evXqyXt27/7cYDTE9NXp9ZGWrq2OWn2NRhPS0tKQmZUFj9frXvfmm3/etWtX9JehdboO9DUYDG305ThO1yafeuA4ngfH8zCZzUhPT0d+fj5Onjp14rnnnptcV1e3XhtvlwoSAITfmjGfYdk5hJCBIDiPZVgeJCKBIDb2kqnSCEqPU4X+lyjJH5kWbu1wobszgm/MnM5xzAQQ5BACuyzTzfqbtvT0EloSyTdkZGRcN/5X44vy8vN+lZ2VlaXX6yFGfu4rHp7jwHEcRFFEZVVVbUNDw6H9+/dvqKmpiVYoMZlnIPWexYtLMrOyHH5/6xlrm82GkuKSI2++9eaIBN+9h4m0Onx2dvb155577qy0tLRzcrKzz05NtbMsp97fIkqSWvOrvY7YiYFQOIya6upql8tdUl5R/t2BAwf+BuBUVPj555//4JzZs591NjbGN38kPS0N77733m+Ki4s/jHveFaLpyNnt9mnnnXfer3NycsY60tMHpqenm/hIBSKJYmxbYEzfSHe7oaGh3uVynT558uRXBw8eXB+pJAH115NnLvjNb/7h9XpBI/lFAJKSkoJ31q+/rqysbHOcLrj++ut3jBk9enJPx4gEJHbWUZJkye1x13i93vKKioo9P/zww6uR30aJ5lFcuB5AP5yXHfT5hhrNxkxBEFgA0EEJ+UX59I8/Hy2esLoq8QT+/05G5Ofnj+/Xr+BXGRlZQ4xGYxYAM9TuV9Dr9dY0NzeXVFZWHq6oqNgJoKcXHZlTUlIm8DyfKas/RKpQShlWnRypamlp2R0ZQf+SZOn1+lF5eXnnZDocZ1tTU/tZLRYry7JGAHIwGGzxer31LpfrtNPpPFZXV7c/8itM2plDAiBfr9cPkSSJjfR/AIDlOE4Mh8NHOvjpuO6SBWBwYWHheXl5eSOMRmOhzWaz8TxnIoShLS0tvkAg4PS4PBWV1ZWHnU7nAQDlHVy9kaXX64dLksTH6ctxHBcOh8NHNfpydrt9PMMwA2RZlts76HwmKKVEURRKCJFCoZA7HA5XRHSLjQfbo0eG+P8htsi9IoZImoQBNHX3qsMOaFP7aTjT+18CQ+QqQV0k7mBkPatLg7z/AXSRSlIfaT2DkStc+lrf/4m8SJIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZL8b+W/AU6VJAxja2/bAAAAAElFTkSuQmCC" alt="Auraas Academy Logo" class="logo-img" id="real-logo"/>
+        <span class="logo-text">Auraas <span class="logo-accent">Academy</span></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">&#9776;</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-item active">Home</a></li>
+        <li><a href="#curriculum" class="nav-item">Curriculum</a></li>
+        <li><a href="#pricing" class="nav-item">Pricing</a></li>
+        <li><a href="#get-brochure" class="nav-item">Get Brochure</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="home">
+    <div class="hero-bg-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+    </div>
+    <div class="hero-content">
+      <span class="hero-badge">Industry-Certified Programme</span>
+      <h1 class="hero-title">
+        MS Excel Mastery &<br/>
+        <span class="orange">Interview Skills</span> Programme
+      </h1>
+      <p class="hero-sub">
+        A comprehensive 120-hour skill development programme by <strong>Auraas Academy</strong> — combining advanced Excel analytics, business case studies, and real-world interview coaching to make you job-ready.
+      </p>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">120</span><span class="stat-label">Total Hours</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">60hrs</span><span class="stat-label">Excel Training</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">40hrs</span><span class="stat-label">Mock Interviews & GD</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">10hrs</span><span class="stat-label">Interview Skills</span></div>
+      </div>
+      <div class="hero-cta">
+        <a href="#get-brochure" class="btn btn-primary">Get Brochure</a>
+        <a href="#curriculum" class="btn btn-outline">View Curriculum</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="hero-card-header">
+          <span class="cert-badge">🏅 Certifications Included</span>
+        </div>
+        <ul class="cert-list">
+          <li>✅ Microsoft Certification</li>
+          <li>✅ Simplilearn Certification</li>
+          <li>✅ SkillUP Certification</li>
+        </ul>
+        <div class="placement-box">
+          <strong>🚀 Placement Support</strong>
+          <p>Campus Pool Drive + Job Fair on Campus</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HIGHLIGHTS STRIP ===== -->
+  <section class="highlights-strip">
+    <div class="strip-container">
+      <div class="highlight-item">
+        <span class="hi-icon">📊</span>
+        <div><strong>Data Analytics</strong><p>Advanced Excel & Visualizations</p></div>
+      </div>
+      <div class="highlight-item">
+        <span class="hi-icon">🎙️</span>
+        <div><strong>Interview Coaching</strong><p>Mock Interviews & GD sessions</p></div>
+      </div>
+      <div class="highlight-item">
+        <span class="hi-icon">📝</span>
+        <div><strong>Resume Building</strong><p>Professional resume crafting</p></div>
+      </div>
+      <div class="highlight-item">
+        <span class="hi-icon">💼</span>
+        <div><strong>Placement Assistance</strong><p>Until all students are placed</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== COURSE OBJECTIVES ===== -->
+  <section class="section objectives" id="curriculum">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">What You'll Learn</span>
+        <h2>Course Objectives</h2>
+        <p class="section-desc">This programme enables students to develop practical skills in Microsoft Excel, data analytics, visualization, and relevant technologies — equipping them to thrive in the modern business landscape and ace interviews.</p>
+      </div>
+      <div class="objectives-grid">
+        <div class="obj-card">
+          <div class="obj-icon">📈</div>
+          <h3>Data Analytics & Visualization</h3>
+          <p>Master data-driven decision making with advanced Excel tools, charts, dashboards, and business case studies.</p>
+        </div>
+        <div class="obj-card">
+          <div class="obj-icon">🗣️</div>
+          <h3>Communication & Articulation</h3>
+          <p>Learn to articulate thoughts clearly and effectively, use active listening, and convey confidence through body language.</p>
+        </div>
+        <div class="obj-card">
+          <div class="obj-icon">🤝</div>
+          <h3>Group Discussion & Teamwork</h3>
+          <p>Practice real-world group discussion scenarios and collaborative problem-solving skills valued by top employers.</p>
+        </div>
+        <div class="obj-card">
+          <div class="obj-icon">🎯</div>
+          <h3>Interview Readiness</h3>
+          <p>Crack any interview with structured mock sessions, personalised feedback reports, and HR-led one-on-one practice.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TRAINING MODULES ===== -->
+  <section class="section modules">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Programme Structure</span>
+        <h2>Training Modules</h2>
+        <p class="section-desc">120 hours structured into three focused tracks delivered Monday–Thursday, starting from February.</p>
+      </div>
+
+      <!-- Module 1 -->
+      <div class="accordion-item" id="mod1">
+        <button class="accordion-btn" onclick="toggleAccordion('mod1')">
+          <div class="acc-left">
+            <span class="mod-num">01</span>
+            <div>
+              <strong>MS Excel – Basics to Advanced</strong>
+              <span class="mod-meta">60 Hours · Mon & Wed / Tue & Thu · 9:30 AM – 12:30 PM</span>
+            </div>
+          </div>
+          <span class="acc-arrow">&#8964;</span>
+        </button>
+        <div class="accordion-body">
+          <ul class="module-list">
+            <li><span class="li-dot"></span><strong>Basic Formulas & Functions</strong> – SUM, AVERAGE, COUNT, IF, VLOOKUP, INDEX-MATCH</li>
+            <li><span class="li-dot"></span><strong>Data Cleaning & Validation</strong> – Find & Replace, Text to Columns, Remove Duplicates, Data Validation, Flash Fill</li>
+            <li><span class="li-dot"></span><strong>Pivot Tables & Charts</strong> – Interactive dashboards, slicers, and dynamic reporting</li>
+            <li><span class="li-dot"></span><strong>Advanced Formulae & Visualizations</strong> – Complex nested formulas, conditional formatting, advanced chart types</li>
+            <li><span class="li-dot"></span><strong>Business Case Studies</strong> – Real-world Excel use cases from industry scenarios</li>
+          </ul>
+          <div class="trainer-box">
+            <strong>Trainer:</strong> Goutham Kumar P R &nbsp;|&nbsp; <strong>Batches:</strong> Batch 1 (Mon & Wed) · Batch 2 (Tue & Thu)
+          </div>
+        </div>
+      </div>
+
+      <!-- Module 2 -->
+      <div class="accordion-item" id="mod2">
+        <button class="accordion-btn" onclick="toggleAccordion('mod2')">
+          <div class="acc-left">
+            <span class="mod-num">02</span>
+            <div>
+              <strong>Interview Skills & Career Readiness</strong>
+              <span class="mod-meta">10 Hours · 10 Sessions · Integrated with Excel batches</span>
+            </div>
+          </div>
+          <span class="acc-arrow">&#8964;</span>
+        </button>
+        <div class="accordion-body">
+          <ul class="module-list">
+            <li><span class="li-dot"></span><strong>Understanding Employer & Job Requirements</strong> – Decoding JDs, aligning skills to roles</li>
+            <li><span class="li-dot"></span><strong>Interview Q&A Preparation</strong> – Commonly asked questions, STAR method, behavioural rounds</li>
+            <li><span class="li-dot"></span><strong>Resume Building</strong> – Crafting ATS-friendly, impactful resumes</li>
+            <li><span class="li-dot"></span><strong>Group Discussion & Teamwork</strong> – Topics, structure, dos & don'ts</li>
+            <li><span class="li-dot"></span><strong>Verbal Ability & Communication</strong> – Grammar, vocabulary, fluency drills</li>
+          </ul>
+          <div class="trainer-box">
+            <strong>Trainer:</strong> Kiran &nbsp;|&nbsp; <strong>Batch 1:</strong> 11:10 AM – 1:10 PM &nbsp;|&nbsp; <strong>Batch 2:</strong> 9:00 AM – 11:00 AM
+          </div>
+        </div>
+      </div>
+
+      <!-- Module 3 -->
+      <div class="accordion-item" id="mod3">
+        <button class="accordion-btn" onclick="toggleAccordion('mod3')">
+          <div class="acc-left">
+            <span class="mod-num">03</span>
+            <div>
+              <strong>One-on-One Mock Interviews & Mock GD Sessions</strong>
+              <span class="mod-meta">40 Hours · 20 Days · 2:00 PM – 4:30 PM · Batches of 10</span>
+            </div>
+          </div>
+          <span class="acc-arrow">&#8964;</span>
+        </button>
+        <div class="accordion-body">
+          <ul class="module-list">
+            <li><span class="li-dot"></span>Personalised <strong>1-on-1 mock interview</strong> sessions with industry HR professionals</li>
+            <li><span class="li-dot"></span>Intensive <strong>Mock GD sessions</strong> simulating real placement rounds</li>
+            <li><span class="li-dot"></span>Individual <strong>feedback report</strong> submitted for each student post-session</li>
+            <li><span class="li-dot"></span>Conducted over <strong>20 days</strong> in batches of 10 students, 2 hours per student</li>
+          </ul>
+          <div class="trainer-box">
+            <strong>Led by:</strong> Vinitha V (CEO) & Team of Industry HRs
+          </div>
+        </div>
+      </div>
+
+      <div class="schedule-banner">
+        <span>📅</span>
+        <div>
+          <strong>Schedule:</strong> Monday to Thursday &nbsp;·&nbsp; 9:30 AM – 12:00 PM (starting February) &nbsp;·&nbsp; 2 Batches of 45 students each
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PLACEMENT SECTORS ===== -->
+  <section class="section sectors">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Career Outcomes</span>
+        <h2>Placement & Job Opportunities</h2>
+        <p class="section-desc">We support students with dedicated placement assistance, a campus pool drive, and a job fair at your campus — until every student is placed.</p>
+      </div>
+      <div class="sectors-grid">
+        <div class="sector-card"><span>💻</span> IT / ITES</div>
+        <div class="sector-card"><span>🏦</span> BFSI</div>
+        <div class="sector-card"><span>🛒</span> E-Commerce</div>
+        <div class="sector-card"><span>📞</span> BPO / KPO</div>
+        <div class="sector-card"><span>🛍️</span> Retail</div>
+        <div class="sector-card"><span>🏠</span> Work From Home</div>
+        <div class="sector-card"><span>🎓</span> Internships</div>
+      </div>
+      <p class="placement-note">Job fair conducted at your campus on a mutually agreed date after training is completed.</p>
+    </div>
+  </section>
+
+  <!-- ===== BROCHURE DOWNLOAD ===== -->
+  <section class="section brochure-section">
+    <div class="container">
+      <div class="brochure-card">
+        <div class="brochure-text">
+          <h2>Download the Programme Brochure</h2>
+          <p>Get the complete programme details, batch schedule, trainer profiles, and certification information — all in one document.</p>
+        </div>
+        <a href="#get-brochure" class="btn btn-primary btn-lg" download>
+          ⬇ Download Brochure (PDF)
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRICING ===== -->
+  <section class="section pricing" id="pricing">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Investment</span>
+        <h2>Programme Pricing</h2>
+        <p class="section-desc">Transparent pricing with institutional and per-student options. Includes certifications, study materials, and long-term guidance.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <div class="pricing-header">
+            <h3>Per Student</h3>
+            <div class="price"><span class="currency">₹</span>3,250</div>
+            <p class="price-note">All-inclusive fee per student</p>
+          </div>
+          <ul class="pricing-features">
+            <li>✅ 120 hours of training</li>
+            <li>✅ Microsoft, Simplilearn & SkillUP certifications</li>
+            <li>✅ Study materials & content</li>
+            <li>✅ Placement assistance</li>
+            <li>✅ Long-term guidance</li>
+          </ul>
+        </div>
+        <div class="pricing-card pricing-card-featured">
+          <div class="featured-badge">Institutional Package</div>
+          <div class="pricing-header">
+            <h3>Full Batch (80 Students)</h3>
+            <div class="price"><span class="currency">₹</span>2,60,000
+              <span class="price-excl">+ GST</span>
+            </div>
+            <p class="price-note">Excluding GST</p>
+          </div>
+          <ul class="pricing-features">
+            <li>✅ Excel + Interview Skills: ₹1,40,000 <span class="price-small">(₹2000/hr × 70hrs)</span></li>
+            <li>✅ Mock Interviews & GD: ₹80,000 <span class="price-small">(2 resources × 20 days, incl. TA&DA)</span></li>
+            <li>✅ Placement Charges: ₹40,000 <span class="price-small">(campus pool drive)</span></li>
+            <li>✅ All certifications & materials</li>
+            <li>✅ Job fair at your campus</li>
+          </ul>
+        </div>
+      </div>
+      <div class="payment-schedule">
+        <h3>Payment Schedule</h3>
+        <div class="payment-steps">
+          <div class="payment-step">
+            <div class="step-circle">1</div>
+            <div>
+              <strong>₹1,00,000</strong>
+              <p>Due by February 2026</p>
+            </div>
+          </div>
+          <div class="step-line"></div>
+          <div class="payment-step">
+            <div class="step-circle">2</div>
+            <div>
+              <strong>₹1,20,000</strong>
+              <p>Due by March 2026</p>
+            </div>
+          </div>
+          <div class="step-line"></div>
+          <div class="payment-step">
+            <div class="step-circle">3</div>
+            <div>
+              <strong>₹40,000</strong>
+              <p>At time of placements</p>
+            </div>
+          </div>
+        </div>
+        <div class="bank-details">
+          <p><strong>Bank Transfer Details</strong></p>
+          <div class="bank-grid">
+            <span>Account Name:</span><span>Auraas</span>
+            <span>Account No:</span><span>42191633431</span>
+            <span>Bank:</span><span>SBI</span>
+            <span>IFSC:</span><span>SBIN0070428</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT / TRAINERS ===== -->
+  <section class="section about">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">About Us</span>
+        <h2>Your Expert Trainers</h2>
+        <p class="section-desc">Auraas Academy for Skill Development — #12, 1st A Cross, Ex-Servicemen's Colony, RT Nagar, Bangalore – 560005</p>
+      </div>
+      <div class="trainers-grid">
+        <div class="trainer-card">
+          <div class="trainer-avatar">GK</div>
+          <h3>Goutham Kumar P R</h3>
+          <p>Excel & Data Analytics Trainer</p>
+          <span class="trainer-tag">Batch 1: Mon & Wed · Batch 2: Tue & Thu</span>
+        </div>
+        <div class="trainer-card">
+          <div class="trainer-avatar">KR</div>
+          <h3>Kiran</h3>
+          <p>Interview Skills Trainer</p>
+          <span class="trainer-tag">Batch 1: 11:10–1:10 · Batch 2: 9:00–11:00</span>
+        </div>
+        <div class="trainer-card trainer-card-featured">
+          <div class="trainer-avatar featured-av">VV</div>
+          <h3>Vinitha V</h3>
+          <p>CEO, Auraas Academy</p>
+          <p>Mock Interviews & GD Lead — with team of Industry HRs</p>
+          <span class="trainer-tag">One-on-One sessions</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LEAD CAPTURE FORM ===== -->
+  <section class="section form-section" id="get-brochure">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Get Started</span>
+        <h2>Request Programme Brochure</h2>
+        <p class="section-desc">Fill in your details and we'll send the complete programme brochure directly to your email.</p>
+      </div>
+      <div class="form-wrapper">
+        <div id="formContainer">
+          <div class="form-group">
+            <label for="fullName">Full Name <span class="required">*</span></label>
+            <input type="text" id="fullName" placeholder="Enter your full name" autocomplete="off"/>
+            <span class="field-error" id="errName"></span>
+          </div>
+          <div class="form-group">
+            <label for="emailId">Email ID <span class="required">*</span></label>
+            <input type="email" id="emailId" placeholder="Enter your email address" autocomplete="off"/>
+            <span class="field-error" id="errEmail"></span>
+          </div>
+          <div class="form-group">
+            <label for="phoneNum">Phone Number <span class="required">*</span></label>
+            <input type="tel" id="phoneNum" placeholder="Enter your 10-digit phone number" autocomplete="off"/>
+            <span class="field-error" id="errPhone"></span>
+          </div>
+          <button class="btn btn-primary btn-full" id="submitBtn" onclick="submitForm()">
+            Send Me the Brochure
+          </button>
+        </div>
+        <div id="successMsg" class="success-message" style="display:none;">
+          <div class="success-icon">✅</div>
+          <h3>Thank you for showing interest!</h3>
+          <p>We will send the <strong>Program Brochure</strong> on the registered Mail ID.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <span class="logo-text">Auraas <span class="logo-accent">Academy</span></span>
+        <p>Skill Development Centre<br/>#12, 1st A Cross, EX-Servicemen's Colony<br/>RT Nagar, Bangalore – 560005</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#curriculum">Curriculum</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#get-brochure">Get Brochure</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact</h4>
+        <p>Represented by: <strong>Vinitha V</strong><br/>Director, Auraas Academy for Skill Development</p>
+        <p>MOU executed with:<br/><strong>Dr. Vinay Ranganathan</strong><br/>Principal, Charan's Degree College</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Auraas Academy for Skill Development. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
